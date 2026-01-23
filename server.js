@@ -12,23 +12,42 @@ app.use(cors());
 // --- KONFIGURATION ---
 
 // 1. Azure SQL Datenbank Verbindung
+// --- KONFIGURATION (Hardcoded zum Testen) ---
+
 const sqlConfig = {
-    user: process.env.SQL_USER,
-    password: process.env.SQL_PASSWORD,
-    database: process.env.SQL_DATABASE,
-    server: process.env.SQL_SERVER,
+    user: 'adminhanna',
+    password: 'Hanschg0',
+    database: 'cloud-kitchen-hanschgo',
+    server: 'cloud-kitchen-hanschgo.database.windows.net', // Wichtig: .database.windows.net ergänzt
     options: {
         encrypt: true,
         trustServerCertificate: false 
     }
 };
 
+// Hier den langen String direkt zwischen die ' ' packen:
+const connectionString = 'DefaultEndpointsProtocol=https;AccountName=cloudkitchenspeicher;AccountKey=CzwpkRoTyRt4BHywch5D6WXW9UFbqeuu74uuF+qh0fm/vMQoDLDVcmUa5egQGRi8fCxLboxcHzvE+AStmB3QjQ==;EndpointSuffix=core.windows.net';
+
+const blobServiceClient = BlobServiceClient.fromConnectionString(connectionString);
+const containerName = "recipe-images";
+
+console.log("🚀 Versuche Server mit festen Zugangsdaten zu starten...");
+
 // 2. Azure Blob Storage Verbindung (für Bilder)
 // Falls noch kein Key in der .env steht, stürzt es hier ab. 
 // Für den lokalen Start ohne Azure-Bilder kannst du die nächsten 2 Zeilen auskommentieren.
-const blobServiceClient = BlobServiceClient.fromConnectionString(process.env.AZURE_STORAGE_CONNECTION_STRING);
-const containerName = "recipe-images";
+// Ersetze den Block unter // 2. Azure Blob Storage Verbindung durch:
 
+// const connectionString = process.env.AZURE_STORAGE_CONNECTION_STRING;
+
+//if (!connectionString) {
+//    console.error("❌ FEHLER: AZURE_STORAGE_CONNECTION_STRING ist nicht definiert!");
+//    console.log("Aktuelle Umgebungsvariablen:", process.env);
+//    process.exit(1); // Stoppt den Server kontrolliert mit Fehlermeldung
+//}
+
+//const blobServiceClient = BlobServiceClient.fromConnectionString(connectionString);
+//const containerName = "recipe-images";
 // Datei-Upload Vorbereitung (Speichert Bild kurz im Arbeitsspeicher)
 const upload = multer({ storage: multer.memoryStorage() });
 
