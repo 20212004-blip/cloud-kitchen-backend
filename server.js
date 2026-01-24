@@ -4,7 +4,7 @@ const sql = require('mssql');
 const { BlobServiceClient } = require('@azure/storage-blob');
 const multer = require('multer');
 const cors = require('cors');
-const path = require('path'); // Neu: Für die Pfadverwaltung
+const path = require('path'); 
 
 const app = express();
 app.use(express.json());
@@ -88,5 +88,5 @@ app.get('*', (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 8080;
 app.listen(PORT, () => console.log(`🚀 Cloud Kitchen Backend auf Port ${PORT} gestartet`));
